@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elm & Key Properties • Book Your Stay</title>
+  <meta name="description" content="Book a comfortable stay at Elm & Key Properties. View photos, check availability, and pay securely via PayPal." />
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900  */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200  */
+      --accent:#22d3ee;      /* cyan-400  */
+      --accent-2:#818cf8;    /* indigo-400*/
+      --ring:rgba(34,211,238,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;
+      background:linear-gradient(120deg,var(--bg),#0b1220 60%,#0a0f1a);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:14px 18px; backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:42px;height:42px;border-radius:12px; background:conic-gradient(from 180deg,var(--accent),var(--accent-2)); box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+    h1{font-size:1.15rem;margin:0;letter-spacing:.3px}
+    .tag{font-size:.8rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:22px}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr}}.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08); border-radius:18px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.pad{padding:18px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px}
+.gallery .hero{grid-row: span 2; overflow:hidden;border-radius:14px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;background:#000}
+.gallery button{all:unset;cursor:pointer}
+
+/* Booking panel */
+.panel{position:sticky; top:18px}
+label{display:block;margin:8px 0 6px;font-size:.9rem;color:var(--muted)}
+input,select,textarea{
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.12);
+  background:#0b1323; color:var(--text); outline:none; transition:.2s border,.2s box-shadow;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent); box-shadow:0 0 0 4px var(--ring)}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px; width:100%;
+  padding:12px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(34,211,238,.2),rgba(129,140,248,.2));
+  color:#ecfeff; font-weight:700; letter-spacing:.3px; cursor:pointer; transition:transform .08s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.muted{font-size:.85rem;color:var(--muted)}
+.pill{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:.8rem;color:var(--text);opacity:.9}
+
+/* Footer */
+footer{margin-top:24px;color:var(--muted);font-size:.85rem;text-align:center}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width: 700px){.rules{grid-template-columns:1fr}}
+.rule{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03)}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin:14px 0}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Elm & Key Properties</h1>
+          <div class="tag">Book direct • No platform fees</div>
+        </div>
+      </div>
+      <span class="pill">Nederland, Texas · 2BR · 1BA · Sleeps 6</span>
+    </header><div class="grid">
+  <!-- LEFT: Photos & Details -->
+  <section class="card pad">
+    <h2>Photos</h2>
+    <div class="gallery" id="gallery">
+      <!-- Replace the src values with your own image URLs. Crop out black bars in your editor before uploading. -->
+      <button class="hero" onclick="openLightbox(0)"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop" alt="Living room" /></button>
+      <button onclick="openLightbox(1)"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop" alt="Kitchen" /></button>
+      <button onclick="openLightbox(2)"><img src="https://images.unsplash.com/photo-1505691723518-36a5ac3b2a59?q=80&w=1200&auto=format&fit=crop" alt="Bedroom" /></button>
+      <button onclick="openLightbox(3)"><img src="https://images.unsplash.com/photo-1582582429410-5f23f6ec3a1a?q=80&w=1200&auto=format&fit=crop" alt="Bathroom" /></button>
+      <button onclick="openLightbox(4)"><img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=1200&auto=format&fit=crop" alt="Exterior" /></button>
+    </div>
+
+    <div class="divider"></div>
+    <h2>About this stay</h2>
+    <p>Quiet, comfy, and close to everything in Southeast Texas. Fast Wi‑Fi, dedicated workspace, smart TV, full kitchen, and on‑site parking. Self check‑in with keypad.</p>
+    <div class="rules">
+      <div class="rule">✅ Self check‑in • 3pm</div>
+      <div class="rule">✅ Checkout • 11am</div>
+      <div class="rule">🚭 No smoking indoors</div>
+      <div class="rule">🐶 Pets on approval</div>
+    </div>
+  </section>
+
+  <!-- RIGHT: Booking -->
+  <aside class="card pad panel" aria-labelledby="booking-title">
+    <h2 id="booking-title">Book your dates</h2>
+    <form id="bookingForm" onsubmit="return false">
+      <div class="row">
+        <div>
+          <label for="checkin">Check‑in</label>
+          <input type="date" id="checkin" required />
+        </div>
+        <div>
+          <label for="checkout">Check‑out</label>
+          <input type="date" id="checkout" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+        <div>
+          <label for="rate">Nightly rate (USD)</label>
+          <input type="number" id="rate" inputmode="decimal" placeholder="e.g. 150" />
+        </div>
+      </div>
+
+      <label for="name">Your full name</label>
+      <input id="name" placeholder="First & Last" required />
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required />
+
+      <label for="note">Note to host (optional)</label>
+      <textarea id="note" rows="3" placeholder="Add anything we should know (arrival time, pets, etc.)"></textarea>
+
+      <div class="divider"></div>
+      <p class="muted" id="priceLine">Select dates to see price.</p>
+
+      <button class="btn" id="payBtn" onclick="goToPaypal()" aria-label="Pay with PayPal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.1 21H4.5c-.5 0-.9-.4-.8-.9l2.3-15.2C6.1 3.8 7.4 3 8.8 3h6.2c3.3 0 5.5 2.2 4.9 5.4-.5 3-3 5-6.3 5H11c-.4 0-.7.3-.8.6l-.8 5.3c0 .4-.4.7-.8.7Z"/></svg>
+        Pay & Confirm via PayPal
+      </button>
+      <p class="muted" style="margin-top:10px">At checkout, please include <strong>your name and dates</strong> in the note. Payments processed by PayPal.</p>
+      <p class="muted">PayPal link: <span style="word-break:break-all">https://www.paypal.me/stevensmith773</span></p>
+    </form>
+  </aside>
+</div>
+
+<footer>
+  © <span id="year"></span> Elm & Key Properties • Direct booking page
+</footer>
+
+  </div>  <!-- Lightweight, dependency‑free lightbox -->  <dialog id="lightbox" style="padding:0; border:none; background:transparent;">
+    <div style="max-width:90vw;max-height:88vh;margin:auto;position:relative">
+      <button onclick="closeLightbox()" aria-label="Close" style="position:absolute;top:-36px;right:0;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:999px;cursor:pointer">✕</button>
+      <img id="lightImg" alt="Photo" style="width:100%;height:100%;object-fit:contain;border-radius:14px;display:block;background:#000" />
+    </div>
+  </dialog>  <script>
+    const galleryImgs=[
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1505691723518-36a5ac3b2a59?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1582582429410-5f23f6ec3a1a?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=1200&auto=format&fit=crop'
+    ];
+    const lb=document.getElementById('lightbox');
+    const lbImg=document.getElementById('lightImg');
+    function openLightbox(i){lbImg.src=galleryImgs[i];lb.showModal()}
+    function closeLightbox(){lb.close()}
+
+    // Price calculator
+    const checkin=document.getElementById('checkin');
+    const checkout=document.getElementById('checkout');
+    const rate=document.getElementById('rate');
+    const priceLine=document.getElementById('priceLine');
+
+    function nightsBetween(a,b){
+      const ms=24*60*60*1000;
+      const start=new Date(a);
+      const end=new Date(b);
+      const diff=Math.round((end - start)/ms);
+      return diff>0?diff:0;
+    }
+
+    function updatePrice(){
+      const ci=checkin.value, co=checkout.value, r=parseFloat(rate.value||'0');
+      const n=nightsBetween(ci,co);
+      if(!ci || !co || n<=0){priceLine.textContent='Select valid dates to see price.'; return}
+      if(r>0){
+        const subtotal=n*r;
+        const cleaning=0; // adjust if you charge a cleaning fee
+        const total=subtotal+cleaning;
+        priceLine.textContent=`${n} night${n>1?'s':''} × $${r.toFixed(2)} = $${subtotal.toFixed(2)}  •  Total $${total.toFixed(2)}`;
+        priceLine.dataset.total=total.toFixed(2);
+      } else {
+        priceLine.textContent=`${n} night${n>1?'s':''}. Enter a nightly rate to calculate total.`;
+        priceLine.dataset.total='';
+      }
+    }
+
+    ['change','input'].forEach(ev=>{
+      checkin.addEventListener(ev,updatePrice);
+      checkout.addEventListener(ev,updatePrice);
+      rate.addEventListener(ev,updatePrice);
+    });
+
+    function yyyymmdd(d){return new Date(d).toISOString().slice(0,10)}
+
+    function goToPaypal(){
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const ci=checkin.value, co=checkout.value; const n=nightsBetween(ci,co);
+      if(!name||!email||!ci||!co||n<=0){alert('Please complete name, email, and valid dates.');return}
+
+      // Build PayPal.me URL with optional amount
+      const amt = priceLine.dataset.total || '';
+      const base = 'https://www.paypal.me/stevensmith773';
+      const url = amt ? `${base}/${amt}` : base;
+
+      // Friendly reminder before redirect
+      const memo=`Booking for ${name} (${email}) • ${yyyymmdd(ci)} → ${yyyymmdd(co)} • ${n} night${n>1?'s':''}`;
+      alert('On PayPal, please add this in the note:\n\n' + memo);
+      window.location.href=url;
+    }
+
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script></body>
+</html>
